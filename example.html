@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS SDK Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .demo-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #007cba;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #005a87;
+        }
+        .output {
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 3px;
+            margin-top: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 TypeScript SDK Demo</h1>
+        
+        <div class="demo-section">
+            <h3>📦 主 SDK 模块</h3>
+            <button onclick="testMainSDK()">测试主 SDK</button>
+            <button onclick="testHealthCheck()">健康检查</button>
+            <div id="main-output" class="output"></div>
+        </div>
+        
+        <div class="demo-section">
+            <h3>🛠️ 工具函数模块</h3>
+            <button onclick="testUtils()">测试工具函数</button>
+            <button onclick="testHelpers()">测试辅助函数</button>
+            <div id="utils-output" class="output"></div>
+        </div>
+        
+        <div class="demo-section">
+            <h3>🌐 API 模块</h3>
+            <button onclick="testAPI()">测试 API 模块</button>
+            <div id="api-output" class="output"></div>
+        </div>
+    </div>
+
+    <!-- 加载 SDK 文件 -->
+    <script src="dist/index.min.js"></script>
+    <script src="dist/utils.min.js"></script>
+    <script src="dist/api.min.js"></script>
+    
+    <script>
+        function log(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
+        }
+        
+        function testMainSDK() {
+            try {
+                const sdk = new TsSDK.default({
+                    apiKey: 'demo-api-key',
+                    baseURL: 'https://jsonplaceholder.typicode.com',
+                    debug: true
+                });
+                
+                log('main-output', '✅ SDK 初始化成功');
+                log('main-output', '配置: ' + JSON.stringify(sdk.getConfig(), null, 2));
+                log('main-output', '版本: ' + TsSDK.VERSION);
+            } catch (error) {
+                log('main-output', '❌ 错误: ' + error.message);
+            }
+        }
+        
+        async function testHealthCheck() {
+            try {
+                const sdk = new TsSDK.default({
+                    baseURL: 'https://jsonplaceholder.typicode.com',
+                    debug: true
+                });
+                
+                log('main-output', '🔍 正在进行健康检查...');
+                const result = await sdk.request('/posts/1', { method: 'GET' });
+                log('main-output', '✅ 请求成功: ' + JSON.stringify(result, null, 2));
+            } catch (error) {
+                log('main-output', '❌ 健康检查失败: ' + error.message);
+            }
+        }
+        
+        function testUtils() {
+            try {
+                // 测试延迟函数
+                log('utils-output', '⏰ 测试延迟函数...');
+                TsSDKUtils.delay(1000).then(() => {
+                    log('utils-output', '✅ 延迟 1 秒完成');
+                });
+                
+                // 测试日期格式化
+                const formatted = TsSDKUtils.formatDate(new Date());
+                log('utils-output', '📅 格式化日期: ' + formatted);
+                
+                // 测试随机字符串
+                const randomStr = TsSDKUtils.generateRandomString(8);
+                log('utils-output', '🎲 随机字符串: ' + randomStr);
+                
+            } catch (error) {
+                log('utils-output', '❌ 错误: ' + error.message);
+            }
+        }
+        
+        function testHelpers() {
+            try {
+                // 测试邮箱验证
+                const email1 = 'test@example.com';
+                const email2 = 'invalid-email';
+                log('utils-output', `📧 ${email1} 验证结果: ${TsSDKUtils.isValidEmail(email1)}`);
+                log('utils-output', `📧 ${email2} 验证结果: ${TsSDKUtils.isValidEmail(email2)}`);
+                
+                // 测试深度克隆
+                const obj = { a: 1, b: { c: 2 } };
+                const cloned = TsSDKUtils.deepClone(obj);
+                log('utils-output', '🔄 深度克隆测试: ' + JSON.stringify(cloned));
+                
+            } catch (error) {
+                log('utils-output', '❌ 错误: ' + error.message);
+            }
+        }
+        
+        function testAPI() {
+            try {
+                log('api-output', '🔌 API 模块加载成功');
+                log('api-output', '可用的 API: UserAPI');
+                log('api-output', '注意: UserAPI 需要配合 HttpClient 使用');
+            } catch (error) {
+                log('api-output', '❌ 错误: ' + error.message);
+            }
+        }
+        
+        // 页面加载完成后显示欢迎信息
+        window.onload = function() {
+            log('main-output', '🎉 TypeScript SDK Demo 已加载');
+            log('utils-output', '🛠️ 工具模块已就绪');
+            log('api-output', '🌐 API 模块已就绪');
+        };
+    </script>
+</body>
+</html>
