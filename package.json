@@ -4,9 +4,10 @@
   "description": "A TypeScript SDK with multiple entry points and outputs",
   "scripts": {
     "dev": "vite",
-    "build": "npm run clean && npm run build:3d && npm run build:charts",
+    "build": "npm run clean && npm run build:3d && npm run build:charts && npm run build:encrypt",
     "build:3d": "vite build --config vite.3d.config.ts",
     "build:charts": "vite build --config vite.charts.config.ts",
+    "build:encrypt": "vite build --config vite.encrypt.config.ts",
     "preview": "vite preview",
     "clean": "rimraf dist",
     "test": "vitest",
@@ -17,12 +18,17 @@
     "format": "prettier --write src/**/*.{ts,tsx,json}",
     "type-check": "tsc --noEmit"
   },
-  "keywords": ["typescript", "sdk", "library"],
+  "keywords": [
+    "typescript",
+    "sdk",
+    "library"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "three": "^0.179.1",
-    "echarts": "^6.0.0"
+    "echarts": "^6.0.0",
+    "jsencrypt": "^3.3.2",
+    "three": "^0.179.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -52,6 +58,11 @@
       "types": "./dist/charts/index.d.ts",
       "import": "./dist/charts/charts.js",
       "require": "./dist/charts/charts.cjs"
+    },
+    "./encrypt": {
+      "types": "./dist/encrypt/index.d.ts",
+      "import": "./dist/encrypt/encrypt.js",
+      "require": "./dist/encrypt/encrypt.cjs"
     }
   }
 }
