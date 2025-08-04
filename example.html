@@ -185,8 +185,8 @@
         // Check if SDK files are available
         function checkSDKAvailability() {
             const scripts = [
-                './dist/3d.min.js',
-                './dist/charts.min.js'
+                './dist/3d/3d.min.js',
+                './dist/charts/charts.min.js'
             ];
             
             return Promise.all(scripts.map(src => 
@@ -372,7 +372,7 @@
     </script>
 
     <!-- Try to load the built SDK files -->
-    <script src="./dist/3d.min.js" onerror="console.warn('3D SDK not found. Run npm run build first.')"></script>
-    <script src="./dist/charts.min.js" onerror="console.warn('Charts SDK not found. Run npm run build first.')"></script>
+    <script src="./dist/3d/3d.min.js" onerror="console.warn('3D SDK not found. Run npm run build first.')"></script>
+    <script src="./dist/charts/charts.min.js" onerror="console.warn('Charts SDK not found. Run npm run build first.')"></script>
 </body>
 </html>

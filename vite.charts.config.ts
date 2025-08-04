@@ -8,6 +8,9 @@ export default defineConfig({
       include: ['src/charts/**/*']
     })
   ],
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production')
+  },
   build: {
     lib: {
       entry: 'src/charts/index.ts',
