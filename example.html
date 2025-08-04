@@ -1,178 +1,378 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TS SDK Demo</title>
+    <title>3D & Charts SDK Demo</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
+            margin: 0;
             padding: 20px;
             background-color: #f5f5f5;
         }
         .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin: 0 auto;
         }
         h1 {
-            color: #333;
             text-align: center;
+            color: #333;
+            margin-bottom: 30px;
         }
         .demo-section {
-            margin: 20px 0;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        button {
-            background: #007cba;
+        .demo-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #007acc;
+            padding-bottom: 10px;
+        }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .demo-item {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .demo-item h3 {
+            background: #007acc;
+            color: white;
+            margin: 0;
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+        .demo-content {
+            height: 300px;
+            position: relative;
+        }
+        .controls {
+            padding: 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #ddd;
+        }
+        .btn {
+            background: #007acc;
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+            padding: 8px 16px;
+            border-radius: 4px;
             cursor: pointer;
-            margin: 5px;
+            margin-right: 10px;
+            font-size: 14px;
         }
-        button:hover {
-            background: #005a87;
+        .btn:hover {
+            background: #005a9e;
         }
-        .output {
-            background: #f8f8f8;
-            padding: 10px;
-            border-radius: 3px;
-            margin-top: 10px;
-            font-family: monospace;
-            white-space: pre-wrap;
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .info {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .error {
+            background: #ffe7e7;
+            border: 1px solid #ffb3b3;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #d00;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🚀 TypeScript SDK Demo</h1>
+        <h1>🎯 3D & Charts SDK Demo</h1>
         
-        <div class="demo-section">
-            <h3>📦 主 SDK 模块</h3>
-            <button onclick="testMainSDK()">测试主 SDK</button>
-            <button onclick="testHealthCheck()">健康检查</button>
-            <div id="main-output" class="output"></div>
+        <div class="info">
+            <strong>📋 Instructions:</strong>
+            <ul>
+                <li>First, run <code>npm install</code> to install dependencies</li>
+                <li>Then run <code>npm run build</code> to build the SDK</li>
+                <li>Open this file in a web server to see the demos</li>
+            </ul>
         </div>
-        
+
+        <!-- 3D Demos Section -->
         <div class="demo-section">
-            <h3>🛠️ 工具函数模块</h3>
-            <button onclick="testUtils()">测试工具函数</button>
-            <button onclick="testHelpers()">测试辅助函数</button>
-            <div id="utils-output" class="output"></div>
+            <div class="demo-title">🎮 3D Demos (Three.js)</div>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Basic 3D Scene</h3>
+                    <div id="demo3d-1" class="demo-content"></div>
+                    <div class="controls">
+                        <button class="btn" onclick="load3DDemo1()">Load Demo</button>
+                        <button class="btn" onclick="clear3DDemo1()">Clear</button>
+                    </div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Geometry Showcase</h3>
+                    <div id="demo3d-2" class="demo-content"></div>
+                    <div class="controls">
+                        <button class="btn" onclick="load3DDemo2()">Load Demo</button>
+                        <button class="btn" onclick="clear3DDemo2()">Clear</button>
+                    </div>
+                </div>
+            </div>
         </div>
-        
+
+        <!-- Charts Demos Section -->
         <div class="demo-section">
-            <h3>🌐 API 模块</h3>
-            <button onclick="testAPI()">测试 API 模块</button>
-            <div id="api-output" class="output"></div>
+            <div class="demo-title">📊 Charts Demos (ECharts)</div>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Line Chart</h3>
+                    <div id="chart-line" class="demo-content"></div>
+                    <div class="controls">
+                        <button class="btn" onclick="loadLineChart()">Load Chart</button>
+                        <button class="btn" onclick="updateLineChart()">Update Data</button>
+                    </div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Pie Chart</h3>
+                    <div id="chart-pie" class="demo-content"></div>
+                    <div class="controls">
+                        <button class="btn" onclick="loadPieChart()">Load Chart</button>
+                        <button class="btn" onclick="updatePieChart()">Update Data</button>
+                    </div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Bar Chart</h3>
+                    <div id="chart-bar" class="demo-content"></div>
+                    <div class="controls">
+                        <button class="btn" onclick="loadBarChart()">Load Chart</button>
+                        <button class="btn" onclick="updateBarChart()">Update Data</button>
+                    </div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Gauge Chart</h3>
+                    <div id="chart-gauge" class="demo-content"></div>
+                    <div class="controls">
+                        <button class="btn" onclick="loadGaugeChart()">Load Chart</button>
+                        <span style="margin-left: 10px; color: #666;">Auto-updating every 3s</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- 加载 SDK 文件 -->
-    <script src="dist/index.min.js"></script>
-    <script src="dist/utils.min.js"></script>
-    <script src="dist/api.min.js"></script>
-    
+    <!-- Load SDK Scripts -->
     <script>
-        function log(elementId, message) {
-            const element = document.getElementById(elementId);
-            element.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
-        }
-        
-        function testMainSDK() {
-            try {
-                const sdk = new TsSDK.default({
-                    apiKey: 'demo-api-key',
-                    baseURL: 'https://jsonplaceholder.typicode.com',
-                    debug: true
-                });
-                
-                log('main-output', '✅ SDK 初始化成功');
-                log('main-output', '配置: ' + JSON.stringify(sdk.getConfig(), null, 2));
-                log('main-output', '版本: ' + TsSDK.VERSION);
-            } catch (error) {
-                log('main-output', '❌ 错误: ' + error.message);
-            }
-        }
-        
-        async function testHealthCheck() {
-            try {
-                const sdk = new TsSDK.default({
-                    baseURL: 'https://jsonplaceholder.typicode.com',
-                    debug: true
-                });
-                
-                log('main-output', '🔍 正在进行健康检查...');
-                const result = await sdk.request('/posts/1', { method: 'GET' });
-                log('main-output', '✅ 请求成功: ' + JSON.stringify(result, null, 2));
-            } catch (error) {
-                log('main-output', '❌ 健康检查失败: ' + error.message);
-            }
-        }
-        
-        function testUtils() {
-            try {
-                // 测试延迟函数
-                log('utils-output', '⏰ 测试延迟函数...');
-                TsSDKUtils.delay(1000).then(() => {
-                    log('utils-output', '✅ 延迟 1 秒完成');
-                });
+        // Global variables to store instances
+        let scene3d1, scene3d2;
+        let chartLine, chartPie, chartBar, chartGauge;
 
-                
-                // 测试日期格式化
-                const formatted = TsSDKUtils.formatDate(new Date());
-                log('utils-output', '📅 格式化日期: ' + formatted);
-                
-                // 测试随机字符串
-                const randomStr = TsSDKUtils.generateRandomString(8);
-                log('utils-output', '🎲 随机字符串: ' + randomStr);
-                
-            } catch (error) {
-                log('utils-output', '❌ 错误: ' + error.message);
-            }
+        // Check if SDK files are available
+        function checkSDKAvailability() {
+            const scripts = [
+                './dist/3d.min.js',
+                './dist/charts.min.js'
+            ];
+            
+            return Promise.all(scripts.map(src => 
+                new Promise((resolve) => {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = () => resolve(true);
+                    script.onerror = () => resolve(false);
+                    document.head.appendChild(script);
+                })
+            ));
         }
-        
-        function testHelpers() {
+
+        // 3D Demo Functions
+        function load3DDemo1() {
             try {
-                // 测试邮箱验证
-                const email1 = 'test@example.com';
-                const email2 = 'invalid-email';
-                log('utils-output', `📧 ${email1} 验证结果: ${TsSDKUtils.isValidEmail(email1)}`);
-                log('utils-output', `📧 ${email2} 验证结果: ${TsSDKUtils.isValidEmail(email2)}`);
-                
-                // 测试深度克隆
-                const obj = { a: 1, b: { c: 2 } };
-                const cloned = TsSDKUtils.deepClone(obj);
-                log('utils-output', '🔄 深度克隆测试: ' + JSON.stringify(cloned));
-                
+                const container = document.getElementById('demo3d-1');
+                if (typeof SDK3D !== 'undefined') {
+                    scene3d1 = SDK3D.createDemo3D(container);
+                } else {
+                    showError('3D SDK not loaded. Please build the project first.');
+                }
             } catch (error) {
-                log('utils-output', '❌ 错误: ' + error.message);
+                showError('Error loading 3D demo: ' + error.message);
             }
         }
-        
-        function testAPI() {
+
+        function load3DDemo2() {
             try {
-                log('api-output', '🔌 API 模块加载成功');
-                log('api-output', '可用的 API: UserAPI');
-                log('api-output', '注意: UserAPI 需要配合 HttpClient 使用');
+                const container = document.getElementById('demo3d-2');
+                if (typeof SDK3D !== 'undefined') {
+                    scene3d2 = SDK3D.createGeometryDemo(container);
+                } else {
+                    showError('3D SDK not loaded. Please build the project first.');
+                }
             } catch (error) {
-                log('api-output', '❌ 错误: ' + error.message);
+                showError('Error loading 3D geometry demo: ' + error.message);
             }
         }
-        
-        // 页面加载完成后显示欢迎信息
-        window.onload = function() {
-            log('main-output', '🎉 TypeScript SDK Demo 已加载');
-            log('utils-output', '🛠️ 工具模块已就绪');
-            log('api-output', '🌐 API 模块已就绪');
-        };
+
+        function clear3DDemo1() {
+            const container = document.getElementById('demo3d-1');
+            container.innerHTML = '';
+        }
+
+        function clear3DDemo2() {
+            const container = document.getElementById('demo3d-2');
+            container.innerHTML = '';
+        }
+
+        // Charts Demo Functions
+        function loadLineChart() {
+            try {
+                const container = document.getElementById('chart-line');
+                if (typeof SDKCharts !== 'undefined') {
+                    chartLine = SDKCharts.createChartDemo(container);
+                } else {
+                    showError('Charts SDK not loaded. Please build the project first.');
+                }
+            } catch (error) {
+                showError('Error loading line chart: ' + error.message);
+            }
+        }
+
+        function loadPieChart() {
+            try {
+                const container = document.getElementById('chart-pie');
+                if (typeof SDKCharts !== 'undefined') {
+                    chartPie = SDKCharts.createPieDemo(container);
+                } else {
+                    showError('Charts SDK not loaded. Please build the project first.');
+                }
+            } catch (error) {
+                showError('Error loading pie chart: ' + error.message);
+            }
+        }
+
+        function loadBarChart() {
+            try {
+                const container = document.getElementById('chart-bar');
+                if (typeof SDKCharts !== 'undefined') {
+                    chartBar = SDKCharts.createBarDemo(container);
+                } else {
+                    showError('Charts SDK not loaded. Please build the project first.');
+                }
+            } catch (error) {
+                showError('Error loading bar chart: ' + error.message);
+            }
+        }
+
+        function loadGaugeChart() {
+            try {
+                const container = document.getElementById('chart-gauge');
+                if (typeof SDKCharts !== 'undefined') {
+                    chartGauge = SDKCharts.createGaugeDemo(container);
+                } else {
+                    showError('Charts SDK not loaded. Please build the project first.');
+                }
+            } catch (error) {
+                showError('Error loading gauge chart: ' + error.message);
+            }
+        }
+
+        // Update functions
+        function updateLineChart() {
+            if (chartLine && typeof SDKCharts !== 'undefined') {
+                const newData = {
+                    xAxis: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    series: [
+                        {
+                            name: 'Sales',
+                            data: SDKCharts.ChartTemplates.generateRandomData(7, 100, 500),
+                            color: '#5470c6'
+                        },
+                        {
+                            name: 'Revenue',
+                            data: SDKCharts.ChartTemplates.generateRandomData(7, 200, 800),
+                            color: '#91cc75'
+                        }
+                    ]
+                };
+                const option = SDKCharts.ChartTemplates.createLineChart(newData, 'Updated Sales & Revenue');
+                chartLine.setOption(option);
+            }
+        }
+
+        function updatePieChart() {
+            if (chartPie && typeof SDKCharts !== 'undefined') {
+                const newData = [
+                    { name: 'Desktop', value: Math.floor(Math.random() * 1000) + 500 },
+                    { name: 'Mobile', value: Math.floor(Math.random() * 800) + 400 },
+                    { name: 'Tablet', value: Math.floor(Math.random() * 600) + 300 },
+                    { name: 'Others', value: Math.floor(Math.random() * 500) + 200 }
+                ];
+                const option = SDKCharts.ChartTemplates.createPieChart(newData, 'Updated Device Usage');
+                chartPie.setOption(option);
+            }
+        }
+
+        function updateBarChart() {
+            if (chartBar && typeof SDKCharts !== 'undefined') {
+                const newData = {
+                    xAxis: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    series: [
+                        {
+                            name: '2022',
+                            data: SDKCharts.ChartTemplates.generateRandomData(4, 50, 200),
+                            color: '#5470c6'
+                        },
+                        {
+                            name: '2023',
+                            data: SDKCharts.ChartTemplates.generateRandomData(4, 60, 250),
+                            color: '#91cc75'
+                        }
+                    ]
+                };
+                const option = SDKCharts.ChartTemplates.createBarChart(newData, 'Updated Quarterly Data');
+                chartBar.setOption(option);
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.innerHTML = `<strong>Error:</strong> ${message}`;
+            document.querySelector('.container').insertBefore(errorDiv, document.querySelector('.demo-section'));
+            
+            setTimeout(() => {
+                if (errorDiv.parentNode) {
+                    errorDiv.parentNode.removeChild(errorDiv);
+                }
+            }, 5000);
+        }
+
+        // Initialize page
+        window.addEventListener('load', () => {
+            console.log('Page loaded. Ready to load SDK demos.');
+            console.log('Available globals:', {
+                SDK3D: typeof SDK3D !== 'undefined',
+                SDKCharts: typeof SDKCharts !== 'undefined'
+            });
+        });
     </script>
+
+    <!-- Try to load the built SDK files -->
+    <script src="./dist/3d.min.js" onerror="console.warn('3D SDK not found. Run npm run build first.')"></script>
+    <script src="./dist/charts.min.js" onerror="console.warn('Charts SDK not found. Run npm run build first.')"></script>
 </body>
 </html>
