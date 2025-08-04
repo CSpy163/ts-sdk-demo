@@ -2,11 +2,9 @@
   "name": "ts-sdk-demo",
   "version": "1.0.0",
   "description": "A TypeScript SDK with multiple entry points and outputs",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "scripts": {
     "dev": "vite",
-    "build": "npm run clean && npm run build:3d && npm run build:charts && npm run build:3d",
+    "build": "npm run clean && npm run build:3d && npm run build:charts",
     "build:3d": "vite build --config vite.3d.config.ts",
     "build:charts": "vite build --config vite.charts.config.ts",
     "preview": "vite preview",
@@ -23,21 +21,21 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "three": "^0.170.0",
-    "echarts": "^5.5.0"
+    "three": "^0.179.1",
+    "echarts": "^6.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/three": "^0.170.0",
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.178.1",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
     "@vitest/ui": "^2.1.0",
-    "eslint": "^9.0.0",
-    "prettier": "^3.3.0",
+    "eslint": "^9.32.0",
+    "prettier": "^3.6.2",
     "rimraf": "^6.0.0",
     "terser": "^5.36.0",
-    "typescript": "^5.7.0",
-    "vite": "^6.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.6",
     "vite-plugin-dts": "^4.3.0",
     "vitest": "^2.1.0"
   },

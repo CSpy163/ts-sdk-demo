@@ -1,5 +1,208 @@
 # TypeScript SDK Demo
 
+一个基于 TypeScript 的多模块 SDK 项目，包含 3D 图形和图表可视化两个独立模块。
+
+## 📁 项目结构
+
+```
+ts-sdk-demo/
+├── src/
+│   ├── 3d/                    # 3D 模块源码
+│   │   ├── Scene3D.ts         # 3D 场景管理类
+│   │   ├── Utils3D.ts         # 3D 工具函数
+│   │   └── index.ts           # 3D 模块入口
+│   └── charts/                # 图表模块源码
+│       ├── ChartManager.ts    # 图表管理类
+│       ├── ChartTemplates.ts  # 图表模板
+│       └── index.ts           # 图表模块入口
+├── dist/                      # 构建输出目录
+│   ├── 3d/                    # 3D 模块构建产物
+│   │   ├── 3d.js             # ES 模块格式
+│   │   ├── 3d.cjs            # CommonJS 格式
+│   │   ├── 3d.min.js         # UMD 压缩格式
+│   │   └── *.d.ts            # TypeScript 类型声明
+│   └── charts/                # 图表模块构建产物
+│       ├── charts.js         # ES 模块格式
+│       ├── charts.cjs        # CommonJS 格式
+│       ├── charts.min.js     # UMD 压缩格式
+│       └── *.d.ts            # TypeScript 类型声明
+├── vite.3d.config.ts         # 3D 模块构建配置
+├── vite.charts.config.ts     # 图表模块构建配置
+├── package.json              # 项目配置和依赖
+├── tsconfig.json             # TypeScript 配置
+└── example.html              # 使用示例页面
+```
+
+## 🔧 构建逻辑
+
+### 模块化构建策略
+
+本项目采用**分离式构建**策略，将 3D 和图表功能拆分为两个独立的 SDK 模块：
+
+1. **独立配置文件**：每个模块都有自己的 Vite 配置文件
+   - `vite.3d.config.ts` - 配置 3D 模块的构建
+   - `vite.charts.config.ts` - 配置图表模块的构建
+
+2. **分离的输出目录**：避免构建产物相互覆盖
+   - 3D 模块输出到 `dist/3d/`
+   - 图表模块输出到 `dist/charts/`
+
+3. **多格式支持**：每个模块都支持多种模块格式
+   - **ES Modules** (`.js`) - 现代浏览器和打包工具
+   - **CommonJS** (`.cjs`) - Node.js 环境
+   - **UMD** (`.min.js`) - 浏览器直接引用
+
+4. **类型声明生成**：使用 `vite-plugin-dts` 自动生成 TypeScript 类型声明文件
+
+### 构建命令
+
+```bash
+# 安装依赖
+npm install
+
+# 构建所有模块
+npm run build
+
+# 单独构建 3D 模块
+npm run build:3d
+
+# 单独构建图表模块
+npm run build:charts
+
+# 类型检查
+npm run type-check
+
+# 清理构建产物
+npm run clean
+```
+
+## 📦 SDK 模块介绍
+
+### 🎮 3D SDK (基于 Three.js)
+
+**功能特性：**
+- 3D 场景创建和管理
+- 几何体生成和操作
+- 材质和光照系统
+- 动画和交互控制
+- 轨道相机控制
+
+**核心类：**
+- `Scene3D` - 3D 场景管理器，提供场景初始化、渲染循环、对象管理等功能
+- `Utils3D` - 3D 工具函数集，包含几何体创建、材质生成、动画辅助等实用方法
+
+**使用示例：**
+```javascript
+// ES Modules
+import { Scene3D, Utils3D } from 'ts-sdk-demo/3d';
+
+// UMD (浏览器)
+// <script src="./dist/3d/3d.min.js"></script>
+// const { Scene3D, Utils3D } = SDK3D;
+
+const scene = new Scene3D(container);
+const geometry = Utils3D.createBoxGeometry(1, 1, 1);
+```
+
+### 📊 Charts SDK (基于 ECharts)
+
+**功能特性：**
+- 多种图表类型支持（折线图、柱状图、饼图、仪表盘等）
+- 图表模板和主题系统
+- 数据更新和动画效果
+- 响应式设计支持
+- 图表导出功能
+
+**核心类：**
+- `ChartManager` - 图表管理器，提供图表实例创建、配置管理、事件处理等功能
+- `ChartTemplates` - 图表模板库，包含常用图表类型的预设配置和样式
+
+**使用示例：**
+```javascript
+// ES Modules
+import { ChartManager, ChartTemplates } from 'ts-sdk-demo/charts';
+
+// UMD (浏览器)
+// <script src="./dist/charts/charts.min.js"></script>
+// const { ChartManager, ChartTemplates } = SDKCharts;
+
+const chartManager = new ChartManager(container);
+const option = ChartTemplates.createLineChart(data, 'Sales Trend');
+chartManager.setOption(option);
+```
+
+## 🚀 快速开始
+
+1. **克隆项目**
+   ```bash
+   git clone <repository-url>
+   cd ts-sdk-demo
+   ```
+
+2. **安装依赖**
+   ```bash
+   npm install
+   ```
+
+3. **构建项目**
+   ```bash
+   npm run build
+   ```
+
+4. **查看示例**
+   ```bash
+   # 启动本地服务器
+   python -m http.server 8000
+   # 或使用 Node.js
+   npx serve .
+   
+   # 在浏览器中打开
+   http://localhost:8000/example.html
+   ```
+
+## 🛠️ 开发说明
+
+### 技术栈
+- **TypeScript** - 类型安全的 JavaScript 超集
+- **Vite** - 现代化的构建工具
+- **Three.js** - 3D 图形库
+- **ECharts** - 数据可视化图表库
+- **ESLint + Prettier** - 代码质量和格式化工具
+
+### 包导出配置
+
+项目在 `package.json` 中配置了模块导出：
+
+```json
+{
+  "exports": {
+    "./3d": {
+      "types": "./dist/3d/index.d.ts",
+      "import": "./dist/3d/3d.js",
+      "require": "./dist/3d/3d.cjs"
+    },
+    "./charts": {
+      "types": "./dist/charts/index.d.ts",
+      "import": "./dist/charts/charts.js",
+      "require": "./dist/charts/charts.cjs"
+    }
+  }
+}
+```
+
+这样可以支持按需导入：
+```javascript
+// 只导入 3D 模块
+import { Scene3D } from 'ts-sdk-demo/3d';
+
+// 只导入图表模块
+import { ChartManager } from 'ts-sdk-demo/charts';
+```
+
+## 📄 许可证
+
+MIT License
+
 [![CI/CD Pipeline](https://github.com/username/ts-sdk-demo/workflows/CI/CD%20Pipeline/badge.svg)](https://github.com/username/ts-sdk-demo/actions)
 [![codecov](https://codecov.io/gh/username/ts-sdk-demo/branch/main/graph/badge.svg)](https://codecov.io/gh/username/ts-sdk-demo)
 [![npm version](https://badge.fury.io/js/ts-sdk-demo.svg)](https://badge.fury.io/js/ts-sdk-demo)
