@@ -15,6 +15,7 @@ const config: SDKConfig = {
 
 const sdk = new SDK(config)
 
+
 // 2. 使用 SDK 方法时的类型提示和自动补全
 async function demonstrateSDKTypes() {
   // getConfig() 返回 SDKConfig 类型

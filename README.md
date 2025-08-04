@@ -1,16 +1,23 @@
 # TypeScript SDK Demo
 
-一个基于 Vite 构建的 TypeScript SDK 项目，支持多入口多输出，可打包成多个 min.js 文件并提供完整的 TypeScript 类型支持。
+[![CI/CD Pipeline](https://github.com/username/ts-sdk-demo/workflows/CI/CD%20Pipeline/badge.svg)](https://github.com/username/ts-sdk-demo/actions)
+[![codecov](https://codecov.io/gh/username/ts-sdk-demo/branch/main/graph/badge.svg)](https://codecov.io/gh/username/ts-sdk-demo)
+[![npm version](https://badge.fury.io/js/ts-sdk-demo.svg)](https://badge.fury.io/js/ts-sdk-demo)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 特性
+A modern TypeScript SDK template with multiple entry points, comprehensive testing, and automated CI/CD pipeline.
 
-- 🚀 基于 Vite 构建，快速开发和打包
-- 📦 支持多入口多输出
-- 🔧 完整的 TypeScript 支持
-- 📝 自动生成类型声明文件
-- 🌐 支持 ES、CJS、UMD 多种格式
-- 🗜️ 自动压缩生成 min.js 文件
-- 📚 模块化设计，易于扩展
+## ✨ Features
+
+- 🚀 **Modern Build System**: Built with Vite 6.x for lightning-fast development
+- 📦 **Multiple Entry Points**: Modular architecture with tree-shakable exports
+- 🔧 **Full TypeScript Support**: Complete type definitions and strict type checking
+- 📱 **Universal Compatibility**: ES modules, CommonJS, and UMD formats
+- 🧪 **Comprehensive Testing**: Vitest with coverage reporting
+- 🔍 **Code Quality**: ESLint + Prettier with modern configurations
+- 🤖 **Automated CI/CD**: GitHub Actions with multi-node testing
+- 📊 **Performance Optimized**: Advanced minification and tree-shaking
+- 🛡️ **Type Safety**: Strict TypeScript configuration with latest features
 
 ## 项目结构
 

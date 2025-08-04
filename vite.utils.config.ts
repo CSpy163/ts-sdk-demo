@@ -1,28 +1,64 @@
 import { defineConfig } from 'vite'
+import dts from 'vite-plugin-dts'
 import { resolve } from 'path'
 
 export default defineConfig({
+  plugins: [
+    dts({
+      insertTypesEntry: true,
+      rollupTypes: true,
+      tsconfigPath: './tsconfig.json',
+      staticImport: true,
+      outDir: 'dist',
+      include: ['src/utils/**/*.ts'],
+      exclude: ['src/**/*.test.ts', 'tests/**/*'],
+      entryRoot: 'src'
+    })
+  ],
   build: {
     lib: {
       entry: resolve(__dirname, 'src/utils/index.ts'),
       name: 'TsSDKUtils',
       formats: ['es', 'cjs', 'umd'],
       fileName: (format) => {
-        if (format === 'umd') {
-          return 'utils.min.js'
-        } else if (format === 'cjs') {
-          return 'utils.cjs'
+        const formatMap = {
+          umd: 'utils.min.js',
+          cjs: 'utils.cjs',
+          es: 'utils.js'
         }
-        return 'utils.js'
+        return formatMap[format] || `utils.${format}.js`
       }
     },
+    target: 'es2024',
     outDir: 'dist',
     emptyOutDir: false,
     minify: 'terser',
     terserOptions: {
       compress: {
         drop_console: true,
-        drop_debugger: true
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.warn'],
+        passes: 2,
+        dead_code: true,
+        unused: true
+      },
+      mangle: {
+        safari10: true,
+        keep_classnames: true,
+        keep_fnames: true
+      },
+      format: {
+        comments: false,
+        preserve_annotations: true
+      }
+    },
+    sourcemap: true,
+    reportCompressedSize: true,
+    rollupOptions: {
+      external: (id) => id.includes('node_modules'),
+      output: {
+        globals: {},
+        exports: 'named'
       }
     }
   },
@@ -30,5 +66,13 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, 'src')
     }
+  },
+  esbuild: {
+    target: 'es2024',
+    drop: ['console', 'debugger'],
+    legalComments: 'none',
+    minifyIdentifiers: true,
+    minifySyntax: true,
+    minifyWhitespace: true
   }
 })

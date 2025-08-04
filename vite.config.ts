@@ -6,7 +6,13 @@ export default defineConfig({
   plugins: [
     dts({
       insertTypesEntry: true,
-      rollupTypes: true
+      rollupTypes: true,
+      tsconfigPath: './tsconfig.json',
+      staticImport: true,
+      outDir: 'dist',
+      include: ['src/index.ts', 'src/**/*.ts'],
+      exclude: ['src/**/*.test.ts', 'tests/**/*'],
+      entryRoot: 'src'
     })
   ],
   build: {
@@ -15,19 +21,45 @@ export default defineConfig({
       name: 'TsSDK',
       formats: ['es', 'cjs', 'umd'],
       fileName: (format) => {
-        if (format === 'umd') {
-          return 'index.min.js'
-        } else if (format === 'cjs') {
-          return 'index.cjs'
+        const formatMap = {
+          umd: 'index.min.js',
+          cjs: 'index.cjs',
+          es: 'index.js'
         }
-        return 'index.js'
+        return formatMap[format] || `index.${format}.js`
       }
     },
+    target: 'es2024',
+    outDir: 'dist',
+    emptyOutDir: true,
+    chunkSizeWarningLimit: 1000,
     minify: 'terser',
     terserOptions: {
       compress: {
         drop_console: true,
-        drop_debugger: true
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.warn'],
+        passes: 2,
+        dead_code: true,
+        unused: true
+      },
+      mangle: {
+        safari10: true,
+        keep_classnames: true,
+        keep_fnames: true
+      },
+      format: {
+        comments: false,
+        preserve_annotations: true
+      }
+    },
+    sourcemap: true,
+    reportCompressedSize: true,
+    rollupOptions: {
+      external: (id) => id.includes('node_modules'),
+      output: {
+        globals: {},
+        exports: 'named'
       }
     }
   },
@@ -35,5 +67,13 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, 'src')
     }
+  },
+  esbuild: {
+    target: 'es2024',
+    drop: ['console', 'debugger'],
+    legalComments: 'none',
+    minifyIdentifiers: true,
+    minifySyntax: true,
+    minifyWhitespace: true
   }
 })
